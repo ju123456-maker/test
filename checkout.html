@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>结算 - 极客数码电商平台</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/checkout.css">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="nav-logo">
+                    <a href="index.html">
+                        <img src="images/logo.png" alt="极客数码">
+                    </a>
+                </div>
+                
+                <!-- 移动端菜单按钮 -->
+                <button class="mobile-menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html">首页</a></li>
+                    <li class="nav-item"><a href="products.html">全部商品</a></li>
+                    <li class="nav-item"><a href="#">最新活动</a></li>
+                    <li class="nav-item"><a href="order.html">我的订单</a></li>
+                    <li class="nav-item"><a href="user.html">个人中心</a></li>
+                </ul>
+                <div class="nav-right">
+                    <div class="search-box">
+                        <input type="text" placeholder="搜索商品..." class="search-input">
+                        <button class="search-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M15.5 14H14.71L14.43 13.73C15.41 12.59 16 11.11 16 9.5C16 5.91 13.09 3 9.5 3C5.91 3 3 5.91 3 9.5C3 13.09 5.91 16 9.5 16C11.11 16 12.59 15.41 13.73 14.43L14 14.71V15.5L19 20.49L20.49 19L15.5 14ZM9.5 14C7.01 14 5 11.99 5 9.5C5 7.01 7.01 5 9.5 5C11.99 5 14 7.01 14 9.5C14 11.99 11.99 14 9.5 14Z" fill="currentColor"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="cart-icon">
+                        <a href="cart.html">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M7 18C5.9 18 5.01 18.9 5.01 20C5.01 21.1 5.9 22 7 22C8.1 22 9 21.1 9 20C9 18.9 8.1 18 7 18ZM1 2V4H3L6.6 11.59L5.25 14.04C5.09 14.32 5 14.65 5 15C5 16.1 5.9 17 7 17H19V15H7.42C7.28 15 7.17 14.89 7.17 14.75L7.2 14.63L8.1 13H15.55C16.3 13 16.96 12.59 17.3 11.97L20.88 5.48C20.96 5.34 21 5.17 21 5C21 4.45 20.55 4 20 4H5.21L4.27 2H1ZM17 18C15.9 18 15.01 18.9 15.01 20C15.01 21.1 15.9 22 17 22C18.1 22 19 21.1 19 20C19 18.9 18.1 18 17 18Z" fill="currentColor"/>
+                            </svg>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </div>
+                    <div class="user-actions">
+                        <a href="login.html" class="login-btn">登录/注册</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 页面标题和面包屑导航 -->
+    <section class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">首页</a> &gt; 
+                <a href="cart.html">购物车</a> &gt; 
+                <span>结算</span>
+            </div>
+            <h1>结算订单</h1>
+        </div>
+    </section>
+
+    <!-- 结算主要内容 -->
+    <main class="checkout-main">
+        <div class="container">
+            <div class="checkout-container">
+                <!-- 左侧表单区域 -->
+                <div class="checkout-form">
+                    <!-- 收货地址 -->
+                    <section class="checkout-section">
+                        <div class="section-header">
+                            <h2>收货地址</h2>
+                            <button class="btn btn-outline" id="manageAddressBtn">管理地址</button>
+                        </div>
+                        <div class="address-list" id="addressList">
+                            <!-- 地址选项将通过JS动态生成 -->
+                        </div>
+                        <div class="no-address" id="noAddress">
+                            <p>您还没有添加收货地址</p>
+                            <button class="btn btn-primary" id="addAddressBtn">添加新地址</button>
+                        </div>
+                    </section>
+
+                    <!-- 支付方式 -->
+                    <section class="checkout-section">
+                        <div class="section-header">
+                            <h2>支付方式</h2>
+                        </div>
+                        <div class="payment-methods">
+                            <div class="payment-method">
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="alipay" checked>
+                                    <span class="payment-icon">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M21 5H3C1.9 5 1 5.9 1 7V17C1 18.1 1.9 19 3 19H21C22.1 19 23 18.1 23 17V7C23 5.9 22.1 5 21 5ZM21 17H3V7H21V17Z" fill="#1677FF"/>
+                                            <path d="M15 14H9C8.45 14 8 13.55 8 13C8 12.45 8.45 12 9 12H15C15.55 12 16 12.45 16 13C16 13.55 15.55 14 15 14Z" fill="#1677FF"/>
+                                        </svg>
+                                    </span>
+                                    <span class="payment-info">
+                                        <span class="payment-name">支付宝</span>
+                                        <span class="payment-desc">推荐支付宝用户使用</span>
+                                    </span>
+                                </label>
+                            </div>
+                            <div class="payment-method">
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="wechat">
+                                    <span class="payment-icon">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M9.5 4C5.36 4 2 6.69 2 10C2 11.89 3.08 13.56 4.78 14.66L4 17L6.5 15.5C7.39 15.81 8.37 16 9.41 16C9.15 15.37 9 14.7 9 14C9 10.69 11.69 8 15 8C15.34 8 15.67 8.03 16 8.08C16.65 6.17 18.46 4.83 20.59 4.83C20.13 4.55 19.61 4.33 19.06 4.18C17.71 3.82 16.25 3.75 14.87 4.02C13.23 4.33 11.71 5.09 10.5 6.19C10.17 5.5 9.86 4.96 9.5 4ZM15 7C11.69 7 9 9.69 9 13C9 16.31 11.69 19 15 19C16.46 19 17.82 18.47 18.89 17.61L21 19L20.39 16.89C21.36 15.74 22 14.18 22 12.5C22 9.18 19.31 7 15 7Z" fill="#07C160"/>
+                                        </svg>
+                                    </span>
+                                    <span class="payment-info">
+                                        <span class="payment-name">微信支付</span>
+                                        <span class="payment-desc">推荐微信用户使用</span>
+                                    </span>
+                                </label>
+                            </div>
+                            <div class="payment-method">
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="bank">
+                                    <span class="payment-icon">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M12 2L1 8V22H23V8L12 2ZM12 12C10.9 12 10 11.1 10 10C10 8.9 10.9 8 12 8C13.1 8 14 8.9 14 10C14 11.1 13.1 12 12 12ZM18 18H6V16H18V18Z" fill="#FF6B00"/>
+                                        </svg>
+                                    </span>
+                                    <span class="payment-info">
+                                        <span class="payment-name">银行卡支付</span>
+                                        <span class="payment-desc">支持储蓄卡和信用卡</span>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 配送方式 -->
+                    <section class="checkout-section">
+                        <div class="section-header">
+                            <h2>配送方式</h2>
+                        </div>
+                        <div class="shipping-methods">
+                            <div class="shipping-method">
+                                <label class="shipping-option">
+                                    <input type="radio" name="shipping" value="standard" checked>
+                                    <span class="shipping-info">
+                                        <span class="shipping-name">标准配送</span>
+                                        <span class="shipping-desc">预计2-3个工作日送达</span>
+                                    </span>
+                                    <span class="shipping-price">免费</span>
+                                </label>
+                            </div>
+                            <div class="shipping-method">
+                                <label class="shipping-option">
+                                    <input type="radio" name="shipping" value="express">
+                                    <span class="shipping-info">
+                                        <span class="shipping-name">快递配送</span>
+                                        <span class="shipping-desc">预计1-2个工作日送达</span>
+                                    </span>
+                                    <span class="shipping-price">¥15.00</span>
+                                </label>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- 右侧订单摘要 -->
+                <div class="order-summary">
+                    <div class="summary-card">
+                        <h3>订单摘要</h3>
+                        <div class="summary-items" id="summaryItems">
+                            <!-- 订单商品将通过JS动态生成 -->
+                        </div>
+                        <div class="summary-totals">
+                            <div class="summary-row">
+                                <span>商品金额</span>
+                                <span id="subtotalAmount">¥0.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>运费</span>
+                                <span id="shippingFee">¥0.00</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>应付金额</span>
+                                <span id="totalAmount">¥0.00</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-large" id="placeOrderBtn">提交订单</button>
+                        <div class="agreement">
+                            <label class="checkbox">
+                                <input type="checkbox" id="agreeTerms" checked>
+                                <span class="checkmark"></span>
+                                我已阅读并同意<a href="#">《服务协议》</a>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 地址管理模态框 -->
+    <div class="modal-overlay" id="addressModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>管理收货地址</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="address-form" id="addressForm">
+                    <div class="form-group">
+                        <label for="addressName">收货人</label>
+                        <input type="text" id="addressName" placeholder="请输入收货人姓名">
+                    </div>
+                    <div class="form-group">
+                        <label for="addressPhone">手机号码</label>
+                        <input type="tel" id="addressPhone" placeholder="请输入手机号码">
+                    </div>
+                    <div class="form-group">
+                        <label for="addressRegion">所在地区</label>
+                        <div class="region-selector">
+                            <select id="province">
+                                <option value="">请选择省份</option>
+                            </select>
+                            <select id="city">
+                                <option value="">请选择城市</option>
+                            </select>
+                            <select id="district">
+                                <option value="">请选择区县</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="addressDetail">详细地址</label>
+                        <textarea id="addressDetail" placeholder="请输入详细地址（街道、门牌号等）" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="addressPostal">邮政编码</label>
+                        <input type="text" id="addressPostal" placeholder="请输入邮政编码">
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox">
+                            <input type="checkbox" id="setDefault">
+                            <span class="checkmark"></span>
+                            设为默认地址
+                        </label>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelAddressBtn">取消</button>
+                        <button type="button" class="btn btn-primary" id="saveAddressBtn">保存地址</button>
+                    </div>
+                </div>
+                <div class="addresses-list" id="addressesList">
+                    <!-- 地址列表将通过JS动态生成 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <p>极客数码电商平台，专注提供高品质数码产品，满足您的专业需求。</p>
+                </div>
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <p>客服热线：400-123-4567</p>   
+                    <p>邮箱：support@geekdigital.com</p>
+                </div>
+                <div class="footer-section">
+                    <h3>关注我们</h3>
+                    <div class="social-links">
+                        <a href="#">微信</a>
+                        <a href="#">微博</a>
+                        <a href="#">抖音</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 极客数码电商平台 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/common.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+</html>

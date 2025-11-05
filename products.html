@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品列表 - 极客数码电商平台</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/products.css">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="nav-logo">
+                    <a href="index.html">
+                        <img src="images/logo.png" alt="极客数码">
+                    </a>
+                </div>
+                
+                <!-- 移动端菜单按钮 -->
+                <button class="mobile-menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html">首页</a></li>
+                    <li class="nav-item active"><a href="products.html">全部商品</a></li>
+                    <li class="nav-item"><a href="#">最新活动</a></li>
+                    <li class="nav-item"><a href="#">品牌专区</a></li>
+                    <li class="nav-item"><a href="#">技术支持</a></li>
+                </ul>
+                <div class="nav-right">
+                    <div class="search-box">
+                        <input type="text" placeholder="搜索商品..." class="search-input" id="globalSearchInput">
+                        <button class="search-btn" id="globalSearchBtn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M15.5 14H14.71L14.43 13.73C15.41 12.59 16 11.11 16 9.5C16 5.91 13.09 3 9.5 3C5.91 3 3 5.91 3 9.5C3 13.09 5.91 16 9.5 16C11.11 16 12.59 15.41 13.73 14.43L14 14.71V15.5L19 20.49L20.49 19L15.5 14ZM9.5 14C7.01 14 5 11.99 5 9.5C5 7.01 7.01 5 9.5 5C11.99 5 14 7.01 14 9.5C14 11.99 11.99 14 9.5 14Z" fill="currentColor"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="cart-icon">
+                        <a href="cart.html">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M7 18C5.9 18 5.01 18.9 5.01 20C5.01 21.1 5.9 22 7 22C8.1 22 9 21.1 9 20C9 18.9 8.1 18 7 18ZM1 2V4H3L6.6 11.59L5.25 14.04C5.09 14.32 5 14.65 5 15C5 16.1 5.9 17 7 17H19V15H7.42C7.28 15 7.17 14.89 7.17 14.75L7.2 14.63L8.1 13H15.55C16.3 13 16.96 12.59 17.3 11.97L20.88 5.48C20.96 5.34 21 5.17 21 5C21 4.45 20.55 4 20 4H5.21L4.27 2H1ZM17 18C15.9 18 15.01 18.9 15.01 20C15.01 21.1 15.9 22 17 22C18.1 22 19 21.1 19 20C19 18.9 18.1 18 17 18Z" fill="currentColor"/>
+                            </svg>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </div>
+                    <div class="user-actions">
+                        <a href="login.html" class="login-btn">登录/注册</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 页面标题和面包屑导航 -->
+    <section class="page-header">
+        <div class="container">
+            <h1>全部商品</h1>
+            <div class="breadcrumb">
+                <a href="index.html">首页</a> &gt; <span>全部商品</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 筛选和搜索区域 -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-container">
+                <!-- 筛选条件 -->
+                <div class="filter-group">
+                    <h3>筛选条件</h3>
+                    <div class="filter-options">
+                        <!-- 分类筛选 -->
+                        <div class="filter-category">
+                            <h4>产品分类</h4>
+                            <div class="filter-tags">
+                                <button class="filter-tag active" data-filter="all">全部</button>
+                                <button class="filter-tag" data-filter="phone">智能手机</button>
+                                <button class="filter-tag" data-filter="tablet">平板电脑</button>
+                                <button class="filter-tag" data-filter="laptop">笔记本电脑</button>
+                                <button class="filter-tag" data-filter="watch">智能手表</button>
+                                <button class="filter-tag" data-filter="headphone">耳机音响</button>
+                                <button class="filter-tag" data-filter="accessory">配件耗材</button>
+                            </div>
+                        </div>
+                        
+                        <!-- 品牌筛选 -->
+                        <div class="filter-category">
+                            <h4>品牌</h4>
+                            <div class="filter-tags">
+                                <button class="filter-tag" data-filter="apple">苹果</button>
+                                <button class="filter-tag" data-filter="samsung">三星</button>
+                                <button class="filter-tag" data-filter="huawei">华为</button>
+                                <button class="filter-tag" data-filter="xiaomi">小米</button>
+                                <button class="filter-tag" data-filter="sony">索尼</button>
+                                <button class="filter-tag" data-filter="logitech">罗技</button>
+                            </div>
+                        </div>
+                        
+                        <!-- 价格筛选 -->
+                        <div class="filter-category">
+                            <h4>价格区间</h4>
+                            <div class="filter-tags">
+                                <button class="filter-tag" data-filter="price-0">0-999元</button>
+                                <button class="filter-tag" data-filter="price-1">1000-2999元</button>
+                                <button class="filter-tag" data-filter="price-2">3000-5999元</button>
+                                <button class="filter-tag" data-filter="price-3">6000元以上</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 排序和搜索 -->
+                <div class="sort-search-container">
+                    <div class="sort-options">
+                        <select id="sortSelect">
+                            <option value="default">默认排序</option>
+                            <option value="price-asc">价格从低到高</option>
+                            <option value="price-desc">价格从高到低</option>
+                            <option value="name">名称排序</option>
+                        </select>
+                    </div>
+                    <div class="search-container">
+                        <input type="text" placeholder="输入商品名称..." id="productSearch">
+                        <button id="productSearchBtn">搜索</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 商品列表区域 -->
+    <main class="products-section">
+        <div class="container">
+            <div id="productsGrid" class="products-grid">
+                <!-- 商品将通过JS动态加载 -->
+            </div>
+            <div id="loadingIndicator" class="loading-indicator">
+                <div class="spinner"></div>
+                <p>正在加载商品...</p>
+            </div>
+            <div id="noProducts" class="no-products" style="display: none;">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2ZM20 16H5.17L4 17.17V4H20V16Z" fill="currentColor"/>
+                    <path d="M12 15H14V17H12V15Z" fill="currentColor"/>
+                    <path d="M8 15H10V17H8V15Z" fill="currentColor"/>
+                    <path d="M16 15H18V17H16V15Z" fill="currentColor"/>
+                </svg>
+                <h3>没有找到符合条件的商品</h3>
+                <p>请尝试调整筛选条件或搜索关键词</p>
+            </div>
+            <button id="loadMoreBtn" class="load-more-btn">加载更多</button>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <p>极客数码电商平台，专注提供高品质数码产品，满足您的专业需求。</p>
+                </div>
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <p>客服热线：400-123-4567</p>
+                    <p>邮箱：support@geekdigital.com</p>
+                </div>
+                <div class="footer-section">
+                    <h3>关注我们</h3>
+                    <div class="social-links">
+                        <a href="#">微信</a>
+                        <a href="#">微博</a>
+                        <a href="#">抖音</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 极客数码电商平台 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/common.js"></script>
+    <script src="js/products.js"></script>
+</body>
+</html>

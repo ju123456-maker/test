@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的订单 - 极客数码电商平台</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/order.css">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="nav-logo">
+                    <a href="index.html">
+                        <img src="images/logo.png" alt="极客数码">
+                    </a>
+                </div>
+                
+                <!-- 移动端菜单按钮 -->
+                <button class="mobile-menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html">首页</a></li>
+                    <li class="nav-item"><a href="products.html">全部商品</a></li>
+                    <li class="nav-item"><a href="#">最新活动</a></li>
+                    <li class="nav-item active"><a href="order.html">我的订单</a></li>
+                    <li class="nav-item"><a href="user.html">个人中心</a></li>
+                </ul>
+                <div class="nav-right">
+                    <div class="search-box">
+                        <input type="text" placeholder="搜索商品..." class="search-input">
+                        <button class="search-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M15.5 14H14.71L14.43 13.73C15.41 12.59 16 11.11 16 9.5C16 5.91 13.09 3 9.5 3C5.91 3 3 5.91 3 9.5C3 13.09 5.91 16 9.5 16C11.11 16 12.59 15.41 13.73 14.43L14 14.71V15.5L19 20.49L20.49 19L15.5 14ZM9.5 14C7.01 14 5 11.99 5 9.5C5 7.01 7.01 5 9.5 5C11.99 5 14 7.01 14 9.5C14 11.99 11.99 14 9.5 14Z" fill="currentColor"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="cart-icon">
+                        <a href="cart.html">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M7 18C5.9 18 5.01 18.9 5.01 20C5.01 21.1 5.9 22 7 22C8.1 22 9 21.1 9 20C9 18.9 8.1 18 7 18ZM1 2V4H3L6.6 11.59L5.25 14.04C5.09 14.32 5 14.65 5 15C5 16.1 5.9 17 7 17H19V15H7.42C7.28 15 7.17 14.89 7.17 14.75L7.2 14.63L8.1 13H15.55C16.3 13 16.96 12.59 17.3 11.97L20.88 5.48C20.96 5.34 21 5.17 21 5C21 4.45 20.55 4 20 4H5.21L4.27 2H1ZM17 18C15.9 18 15.01 18.9 15.01 20C15.01 21.1 15.9 22 17 22C18.1 22 19 21.1 19 20C19 18.9 18.1 18 17 18Z" fill="currentColor"/>
+                            </svg>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </div>
+                    <div class="user-actions">
+                        <a href="login.html" class="login-btn">登录/注册</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 主要内容区域 -->
+    <main class="main">
+        <div class="container">
+            <div class="page-header">
+                <h1>我的订单</h1>
+                <p>查看和管理您的所有订单</p>
+            </div>
+
+            <!-- 订单筛选 -->
+            <div class="order-filter">
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-status="all">全部订单</button>
+                    <button class="filter-tab" data-status="pending">待付款</button>
+                    <button class="filter-tab" data-status="shipping">待发货</button>
+                    <button class="filter-tab" data-status="delivered">待收货</button>
+                    <button class="filter-tab" data-status="completed">已完成</button>
+                    <button class="filter-tab" data-status="cancelled">已取消</button>
+                </div>
+                <div class="filter-search">
+                    <input type="text" placeholder="搜索订单号或商品名称" class="search-input">
+                    <button class="search-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M15.5 14H14.71L14.43 13.73C15.41 12.59 16 11.11 16 9.5C16 5.91 13.09 3 9.5 3C5.91 3 3 5.91 3 9.5C3 13.09 5.91 16 9.5 16C11.11 16 12.59 15.41 13.73 14.43L14 14.71V15.5L19 20.49L20.49 19L15.5 14ZM9.5 14C7.01 14 5 11.99 5 9.5C5 7.01 7.01 5 9.5 5C11.99 5 14 7.01 14 9.5C14 11.99 11.99 14 9.5 14Z" fill="currentColor"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 订单列表 -->
+            <div class="orders-container">
+                <div class="orders-list">
+                    <!-- 订单卡片将通过JS动态生成 -->
+                </div>
+                <div class="loading-indicator">
+                    <div class="spinner"></div>
+                    <span>正在加载更多订单...</span>
+                </div>
+                <div class="no-orders">
+                    <div class="no-orders-icon">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 5H22L20.5 21L19 22H5L3.5 21L2 5H5L5.5 8H18.5L19 5ZM17 10H7L7.5 13H16.5L17 10Z" fill="#e0e0e0"/>
+                            <path d="M15 18C16.1046 18 17 17.1046 17 16C17 14.8954 16.1046 14 15 14C13.8954 14 13 14.8954 13 16C13 17.1046 13.8954 18 15 18Z" fill="#e0e0e0"/>
+                            <path d="M9 18C10.1046 18 11 17.1046 11 16C11 14.8954 10.1046 14 9 14C7.89543 14 7 14.8954 7 16C7 17.1046 7.89543 18 9 18Z" fill="#e0e0e0"/>
+                        </svg>
+                    </div>
+                    <h3>暂无订单</h3>
+                    <p>您还没有任何订单，快去选购心仪的商品吧！</p>
+                    <a href="products.html" class="btn btn-primary">去购物</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <p>极客数码电商平台，专注提供高品质数码产品，满足您的专业需求。</p>
+                </div>
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <p>客服热线：400-123-4567</p>   
+                    <p>邮箱：support@geekdigital.com</p>
+                </div>
+                <div class="footer-section">
+                    <h3>关注我们</h3>
+                    <div class="social-links">
+                        <a href="#">微信</a>
+                        <a href="#">微博</a>
+                        <a href="#">抖音</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 极客数码电商平台 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/common.js"></script>
+    <script src="js/order.js"></script>
+</body>
+</html>

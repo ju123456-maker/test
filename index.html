@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>极客数码电商平台 - 首页</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="nav-logo">
+                    <a href="index.html">
+                        <img src="images/logo.png" alt="极客数码">
+                    </a>
+                </div>
+                
+                <!-- 移动端菜单按钮 -->
+                <button class="mobile-menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                <ul class="nav-menu">
+                    <li class="nav-item active"><a href="index.html">首页</a></li>
+                    <li class="nav-item"><a href="products.html">全部商品</a></li>
+                    <li class="nav-item"><a href="#">最新活动</a></li>
+                    <li class="nav-item"><a href="#">品牌专区</a></li>
+                    <li class="nav-item"><a href="#">技术支持</a></li>
+
+                </ul>
+                <div class="nav-right">
+                    <div class="search-box">
+                        <input type="text" placeholder="搜索商品..." class="search-input">
+                        <button class="search-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M15.5 14H14.71L14.43 13.73C15.41 12.59 16 11.11 16 9.5C16 5.91 13.09 3 9.5 3C5.91 3 3 5.91 3 9.5C3 13.09 5.91 16 9.5 16C11.11 16 12.59 15.41 13.73 14.43L14 14.71V15.5L19 20.49L20.49 19L15.5 14ZM9.5 14C7.01 14 5 11.99 5 9.5C5 7.01 7.01 5 9.5 5C11.99 5 14 7.01 14 9.5C14 11.99 11.99 14 9.5 14Z" fill="currentColor"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="cart-icon">
+                        <a href="cart.html">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M7 18C5.9 18 5.01 18.9 5.01 20C5.01 21.1 5.9 22 7 22C8.1 22 9 21.1 9 20C9 18.9 8.1 18 7 18ZM1 2V4H3L6.6 11.59L5.25 14.04C5.09 14.32 5 14.65 5 15C5 16.1 5.9 17 7 17H19V15H7.42C7.28 15 7.17 14.89 7.17 14.75L7.2 14.63L8.1 13H15.55C16.3 13 16.96 12.59 17.3 11.97L20.88 5.48C20.96 5.34 21 5.17 21 5C21 4.45 20.55 4 20 4H5.21L4.27 2H1ZM17 18C15.9 18 15.01 18.9 15.01 20C15.01 21.1 15.9 22 17 22C18.1 22 19 21.1 19 20C19 18.9 18.1 18 17 18Z" fill="currentColor"/>
+                            </svg>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </div>
+                    <div class="user-actions">
+                        <a href="login.html" class="login-btn">登录/注册</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 轮播图 -->
+    <section class="banner">
+        <div class="slider">
+            <div class="slides">
+                <div class="slide active">
+                    <img src="images/banner1.jpg" alt="数码产品">
+                    <div class="slide-content">
+                        <h2>专业数码设备</h2>
+                        <p>专为极客打造的顶级配置</p>
+                        <a href="products.html" class="btn">立即购买</a>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="images/banner1.jpg" alt="智能设备">
+                    <div class="slide-content">
+                        <h2>智能科技生活</h2>
+                        <p>体验未来科技的魅力</p>
+                        <a href="products.html" class="btn">立即购买</a>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="images/banner3.jpg" alt="配件耗材">
+                    <div class="slide-content">
+                        <h2>配件与耗材</h2>
+                        <p>满足您的所有需求</p>
+                        <a href="products.html" class="btn">立即购买</a>
+                    </div>
+                </div>
+            </div>
+            <div class="slider-controls">
+                <button class="prev-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M15.41 7.41L14 6L8 12L14 18L15.41 16.59L10.83 12L15.41 7.41Z" fill="currentColor"/>
+                    </svg>
+                </button>
+                <button class="next-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10 6L8.59 7.41L13.17 12L8.59 16.59L10 18L16 12L10 6Z" fill="currentColor"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="slider-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 秒杀倒计时 -->
+    <section class="flash-sale">
+        <div class="container">
+            <div class="section-header">
+                <h2>限时秒杀</h2>
+                <div class="countdown">
+                    <span class="countdown-text">距离结束：</span>
+                    <span class="countdown-time">
+                        <span class="hours">00</span>:
+                        <span class="minutes">00</span>:
+                        <span class="seconds">00</span>
+                    </span>
+                </div>
+            </div>
+            <div class="flash-products">
+                <!-- 秒杀商品将通过JS动态生成 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 商品分类 -->
+    <section class="categories">
+        <div class="container">
+            <h2>商品分类</h2>
+            <div class="category-list">
+                <div class="category-item">
+                    <div class="category-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2ZM20 16H5.17L4 17.17V4H20V16Z" fill="currentColor"/>
+                            <path d="M12 15H14V17H12V15Z" fill="currentColor"/>
+                            <path d="M8 15H10V17H8V15Z" fill="currentColor"/>
+                            <path d="M16 15H18V17H16V15Z" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <p>智能手机</p>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21 16V4H3V16H21ZM21 2C22.1 2 23 2.9 23 4V16C23 17.1 22.1 18 21 18H14V20H16V22H8V20H10V18H3C1.9 18 1 17.1 1 16V4C1 2.9 1.9 2 3 2H21Z" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <p>笔记本电脑</p>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M15 1H9V3H15V1ZM11 14H13V8H11V14ZM19.03 7.39L20.45 5.97C20.02 5.46 19.55 4.98 19.04 4.56L17.62 5.98C16.07 4.74 14.12 4 12 4C7.03 4 3 8.03 3 13C3 17.97 7.02 22 12 22C16.98 22 21 17.97 21 13C21 10.88 20.26 8.93 19.03 7.39ZM12 20C8.13 20 5 16.87 5 13C5 9.13 8.13 6 12 6C15.87 6 19 9.13 19 13C19 16.87 15.87 20 12 20Z" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <p>智能手表</p>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 12C14.21 12 16 10.21 16 8C16 5.79 14.21 4 12 4C9.79 4 8 5.79 8 8C8 10.21 9.79 12 12 12ZM12 6C13.1 6 14 6.9 14 8C14 9.1 13.1 10 12 10C10.9 10 10 9.1 10 8C10 6.9 10.9 6 12 6ZM12 14C9.33 14 4 15.34 4 18V20H20V18C20 15.34 14.67 14 12 14ZM6 18C6.22 17.28 9.31 16 12 16C14.7 16 17.8 17.29 18 18H6Z" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <p>耳机音响</p>
+                </div>
+                <div class="category-item">
+                    <div class="category-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM19 19H5V5H19V19ZM7 10H9V17H7V10ZM15 10H17V17H15V10ZM11 7H13V17H11V7Z" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <p>配件耗材</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 推荐商品 -->
+    <section class="recommendations">
+        <div class="container">
+            <h2>热门推荐</h2>
+            <div class="product-grid">
+                <!-- 推荐商品将通过JS动态生成 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <p>极客数码电商平台，专注提供高品质数码产品，满足您的专业需求。</p>
+                </div>
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <p>客服热线：400-123-4567</p>   
+                    <p>邮箱：support@geekdigital.com</p>
+                </div>
+                <div class="footer-section">
+                    <h3>关注我们</h3>
+                    <div class="social-links">
+                        <a href="#">微信</a>
+                        <a href="#">微博</a>
+                        <a href="#">抖音</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 极客数码电商平台 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/common.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>
